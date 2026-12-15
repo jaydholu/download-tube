@@ -41,4 +41,6 @@ YTDLP_COMMON_FLAGS = [
     "--extractor-args", "youtube:player_client=tv,ios,android",
     "--no-check-certificates",
     "--no-warnings",
+    "--js-runtimes",
+    "node",
 ]
