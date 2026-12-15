@@ -29,6 +29,6 @@ Thumbs.db
 *.tmp
 *.log
 
-# FFMPEG
+# Fast Forwards Medias (FFMs)
 ffmpeg-*.zip
 ffms/
