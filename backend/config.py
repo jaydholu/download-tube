@@ -38,7 +38,6 @@ VIDEO_QUALITIES = ["1080", "720", "480", "360", "240", "144"]
 AUDIO_QUALITIES = ["320", "256", "192", "128", "64", "32"]
 
 YTDLP_COMMON_FLAGS = [
-    "--extractor-args", "youtube:player_client=tv,ios,android",
     "--no-check-certificates",
     "--no-warnings",
     "--js-runtimes",
