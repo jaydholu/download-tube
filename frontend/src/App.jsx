@@ -13,6 +13,8 @@ import { SingleDownloadPanel } from './components/SingleDownloadPanel';
 import { BatchPanel } from './components/BatchPanel';
 
 export default function App() {
+  const version = import.meta.env.VERSION || "1.0.0";
+
   const [dark, setDark] = useTheme();
   const [rawInput, setRawInput] = useState('');
 
@@ -93,7 +95,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="relative z-10 text-center py-6 text-xs text-surface-500 dark:text-surface-500 font-body">
-        <p>DownloadTube · For personal use only</p>
+        <p>v{version} · DownloadTube · For personal use only</p>
       </footer>
     </div>
   )
