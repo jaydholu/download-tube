@@ -13,7 +13,7 @@ import { SingleDownloadPanel } from './components/SingleDownloadPanel';
 import { BatchPanel } from './components/BatchPanel';
 
 export default function App() {
-  const version = import.meta.env.VERSION || "1.0.0";
+  const version = __APP_VERSION__;
 
   const [dark, setDark] = useTheme();
   const [rawInput, setRawInput] = useState('');
