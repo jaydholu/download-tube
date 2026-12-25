@@ -1,6 +1,7 @@
 import os
-from pathlib import Path
+import json
 import tempfile
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -11,6 +12,18 @@ load_dotenv(Path(__file__).parent / ".env")
 
 DOWNLOAD_DIR = Path(tempfile.gettempdir()) / "downloadtube"
 DOWNLOAD_DIR.mkdir(exist_ok=True)
+
+
+def _read_app_version() -> str:
+    """Single source of truth: frontend/package.json."""
+    try:
+        pkg = Path(__file__).parent.parent / "frontend" / "package.json"
+        return json.loads(pkg.read_text(encoding="utf-8"))["version"]
+    except (OSError, KeyError, ValueError):
+        return "0.0.0"  # package.json missing/unreadable (e.g. backend deployed alone)
+
+
+APP_VERSION = _read_app_version()
 
 # Both platforms require an authenticated session for reliable cloud access.
 # On Render these are supplied as Secret Files (uploaded via the dashboard).
