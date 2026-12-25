@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from config import DOWNLOAD_DIR
+from config import DOWNLOAD_DIR, APP_VERSION
 from models import DownloadRequest, VideoInfoRequest
 from downloader import active_downloads, get_video_info, download_media, fetch_transcript
 from utils import cleanup_task_files
@@ -54,7 +54,7 @@ async def _periodic_cleanup():
             active_downloads.pop(tid, None)
 
 
-app = FastAPI(title="DownloadTube API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="DownloadTube API", version=APP_VERSION, lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -72,6 +72,11 @@ app.add_middleware(
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}
+
+
+@app.get("/api/meta")
+async def meta():
+    return { "app": "DownloadTube", "version": APP_VERSION }
 
 
 @app.post("/api/info")
